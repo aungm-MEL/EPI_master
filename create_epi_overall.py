@@ -113,10 +113,8 @@ CUMULATIVE_COLUMNS = [
     "ALOD_U5",
     "ALOD_>5",
     "Td At least one dose",
-    "U5 population",
-    "Unnamed: 12",
-    "Unnamed: 13",
-    "Unnamed: 14",
+    "U1 population",
+    "1-4 population",
 ]
 
 ALOD_CUMMU_COLUMNS = [
