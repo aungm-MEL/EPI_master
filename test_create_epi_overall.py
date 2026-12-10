@@ -81,5 +81,36 @@ class PrfYearFilterTest(unittest.TestCase):
             overall.filter_prf_2026(frame, "Summary")
 
 
+class CumulativePopulationColumnsTest(unittest.TestCase):
+    def test_population_columns_are_preserved_from_kdhw_sheet(self):
+        source = pd.DataFrame(
+            [{
+                "index": 0,
+                "Year": 2025,
+                "Organization": "KDHW",
+                "Project Name": "REACH-KK",
+                "District (EHO)": "District",
+                "Township_EHO": "Township",
+                "Twp_MIMU": "Hpa-an",
+                "Clinic Name": "Clinic",
+                "ALOD-U1": 10,
+                "ALOD-U5": 20,
+                "ALOD->5": 0,
+                "Td At least one dose": 5,
+                "U1 population": 44,
+                "1-4 population": 137,
+            }]
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            source_path = Path(tmp) / "kdhw.xlsx"
+            with pd.ExcelWriter(source_path) as writer:
+                source.to_excel(writer, sheet_name="Cummulative_sheet", index=False)
+
+            result = overall.build_cumulative_frame(source_path, "Cummulative_sheet")
+
+        self.assertEqual(result.loc[0, "U1 population"], 44)
+        self.assertEqual(result.loc[0, "1-4 population"], 137)
+
+
 if __name__ == "__main__":
     unittest.main()
