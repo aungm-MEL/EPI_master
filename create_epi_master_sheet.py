@@ -157,15 +157,10 @@ def build_cummulative(cummulative: pd.DataFrame) -> pd.DataFrame:
         (9, (("Doses", "At_least_one_dose"), ("AgeGroup", "1to5-yr-old"))),
         (10, (("Doses", "At_least_one_dose"), ("AgeGroup", ">5-yr-old"))),
         (11, (("Doses", "Td_at_least_one_dose"), ("AgeGroup", "PW"))),
-        (12, (("Doses", "U5_population"), ("AgeGroup", "U5target"))),
+        (12, (("Doses", "Population"), ("AgeGroup", "Under 1-yr-old"))),
+        (13, (("Doses", "Population"), ("AgeGroup", "1to5-yr-old"))),
     ]
     out = to_numeric_round(build_long(cummulative, 7, specs, "Achievement"), "Achievement", 2)
-
-    is_target_row = out["AgeGroup"] == "U5target"
-    keep_mask = (is_target_row & (out["Doses"] == "U5_population")) | (
-        (~is_target_row) & (out["Doses"] != "U5_population")
-    )
-    out = out[keep_mask].copy()
 
     if "Twp_MIMU" in out.columns:
         out["Lat_Long"] = out["Twp_MIMU"].map(VTHC_LAT_LONG_MAP)
